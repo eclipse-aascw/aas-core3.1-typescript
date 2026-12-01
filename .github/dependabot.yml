@@ -17,18 +17,10 @@ updates:
         - "xmlsax-typescript"
     groups:
       # One PR per tool chain, so that packages which must move together do.
-      babel:
+      vitest:
         patterns:
-          - "@babel/*"
-      rollup:
-        patterns:
-          - "rollup"
-          - "@rollup/*"
-      jest:
-        patterns:
-          - "jest"
-          - "ts-jest"
-          - "@types/jest"
+          - "vitest"
+          - "@vitest/*"
       lint-and-format:
         patterns:
           - "eslint"
