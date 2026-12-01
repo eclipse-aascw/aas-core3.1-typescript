@@ -2,8 +2,10 @@
 
 Manipulate, verify and de/serialize Asset Administration Shells based on the version 3.1 of the meta-model. 
 
-[![CI](https://github.com/aas-core-works/aas-core3.1-typescript/actions/workflows/ci.yml/badge.svg)](https://github.com/aas-core-works/aas-core3.1-typescript/actions/workflows/ci.yml)
-[![Coverage Status](https://coveralls.io/repos/github/aas-core-works/aas-core3.1-typescript/badge.svg?branch=main)](https://coveralls.io/github/aas-core-works/aas-core3.1-typescript?branch=main)
+aas-core3.1-typescript is part of the [Eclipse AAS Core Works](https://projects.eclipse.org/projects/dt.aascw) project.
+
+[![CI](https://github.com/eclipse-aascw/aas-core3.1-typescript/actions/workflows/ci.yml/badge.svg)](https://github.com/eclipse-aascw/aas-core3.1-typescript/actions/workflows/ci.yml)
+[![Coverage Status](https://coveralls.io/repos/github/eclipse-aascw/aas-core3.1-typescript/badge.svg?branch=main)](https://coveralls.io/github/eclipse-aascw/aas-core3.1-typescript?branch=main)
 
 This is a software development kit (SDK) to:
 
@@ -24,7 +26,7 @@ If you want to contribute, see our [Contributing Guide].
 Please see the [Changelog] for the list of changes between versions.
 
 [Getting Started]: #getting-started
-[API documentation]: https://aas-core-works.github.io/aas-core3.1-typescript
+[API documentation]: https://eclipse-aascw.github.io/aas-core3.1-typescript
 [Design Decisions]: #design-decisions
 [contributing guide]: #contributing-guide
 [changelog]: #changelog
@@ -61,7 +63,7 @@ This includes classes, interfaces and enumerations.
 
 The module [`types`] also contains abstract visitors and transformers, but we will write more about them in [Iterate and Transform](#iterate-and-transform) section.
 
-[`types`]: https://aas-core-works.github.io/aas-core3.1-typescript/modules/types.html
+[`types`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/modules/types.html
 
 #### Creation
 
@@ -69,7 +71,7 @@ We use constructors to create an AAS model.
 
 Usually you start bottom-up, all the way up to the [`types.Environment`].
 
-[`types.Environment`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/types.Environment.html
+[`types.Environment`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.Environment.html
 
 #### Getting and Setting Properties
 
@@ -88,7 +90,7 @@ Otherwise, if the property is set, the actual value of the property will be retu
 
 For example, see [`types.IHasKind.kindOrDefault`].
 
-[`types.IHasKind.kindOrDefault`]: https://aas-core-works.github.io/aas-core3.1-typescript/interfaces/types.IHasKind.html#kindOrDefault
+[`types.IHasKind.kindOrDefault`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/interfaces/types.IHasKind.html#kindOrDefault
 
 #### Example: Create an Environment with a Submodel
 
@@ -204,14 +206,14 @@ if (aas.types.isProperty(someElement)) {
 }
 ```
 
-[`types.Class`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/types.Class.html
-[`types.Property`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/types.Property.html
+[`types.Class`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.Class.html
+[`types.Property`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.Property.html
 [Iterate and Transform]: #iterate-and-transform
-[`types.asProperty`]: https://aas-core-works.github.io/aas-core3.1-typescript/functions/types.asProperty.html
-[`types.asBlob`]: https://aas-core-works.github.io/aas-core3.1-typescript/types.asBlob.html
+[`types.asProperty`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/types.asProperty.html
+[`types.asBlob`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/types.asBlob.html
 [TypeScript type assertions]: https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions
-[`types.isProperty`]: https://aas-core-works.github.io/aas-core3.1-typescript/functions/types.isProperty.html
-[`types.isBlob`]: https://aas-core-works.github.io/aas-core3.1-typescript/types.isBlob.html
+[`types.isProperty`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/types.isProperty.html
+[`types.isBlob`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/types.isBlob.html
 
 The `is*` and `as*` functions assume that you know the expected type in the check ahead of time.
 This does not work if you use a prototype to define a type, or want to check whether two instances share the same type, since you can not extract the type information from an instance.
@@ -262,14 +264,14 @@ Otherwise, it will yield from the actual property value.
 For example, see [`types.Environment.overSubmodelsOrEmpty`].
 
 [`IterableIterator`]: https://www.typescriptlang.org/docs/handbook/iterators-and-generators.html
-[`types.Environment.overSubmodelsOrEmpty`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/types.Environment.html#overSubmodelsOrEmpty
+[`types.Environment.overSubmodelsOrEmpty`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.Environment.html#overSubmodelsOrEmpty
 
 #### `descend` and `descendOnce`
 
 If you are writing a simple script and do not care about the performance, the SDK provides two methods in the most abstract class [`types.Class`], [`descendOnce`] and [`descend`], which you can use to loop through the instances.
 
-[`descendOnce`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/types.Class.html#descendOnce
-[`descend`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/types.Class.html#descend
+[`descendOnce`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.Class.html#descendOnce
+[`descend`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.Class.html#descend
 
 Both [`descendOnce`] and [`descend`] iterate over referenced children of an instance of [`types.Class`].
 The method [`descendOnce`], as it names suggests, stops after all the immediate children has been iterated over.
@@ -344,7 +346,7 @@ We will not explain the details of the pattern here as you can read about in the
 The cornerstone of the visitor pattern is [double dispatch]: instead of casting to the desired type during the iteration, the method [`accept`] of [`types.Class`] directly dispatches to the appropriate visitation method.
 
 [double dispatch]: https://en.wikipedia.org/wiki/Double_dispatch
-[`accept`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/types.Class.html#accept
+[`accept`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.Class.html#accept
 
 This allows us to spare runtime type switches and directly dispatch the execution.
 The SDK already implements [`accept`] methods, so you only have to implement the visitor.
@@ -356,9 +358,9 @@ In the SDK, we provide different flavors of the visitor abstract classes which y
 * [`PassThroughVisitor`] which visits all the elements and does nothing, and
 * [`AbstractVisitorWithContext`] which propagates a context object along the iteration.
 
-[`AbstractVisitor`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/types.AbstractVisitor.html
-[`PassThroughVisitor`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/types.PassThroughVisitor.html
-[`AbstractVisitorWithContext`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/types.AbstractVisitorWithContext.html 
+[`AbstractVisitor`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.AbstractVisitor.html
+[`PassThroughVisitor`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.PassThroughVisitor.html
+[`AbstractVisitorWithContext`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.AbstractVisitorWithContext.html 
 
 Let us re-write the above example related to [`descend`] method with a visitor pattern: 
 
@@ -447,10 +449,10 @@ If you want to specify only a subset of transformations, and provide the default
 We deliberately omit an example due to the length of the code.
 Please let us know by [creating an issue] if you would like to have an example here.
 
-[`AbstractTransformer`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/types.AbstractTransformer.html
-[`AbstractTransformerWithContext`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/types.AbstractTransformerWithContext.html
-[`TransformerWithDefault`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/types.TransformerWithDefault.html
-[`TransformerWithDefaultAndContext`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/types.TransformerWithDefaultAndContext.html
+[`AbstractTransformer`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.AbstractTransformer.html
+[`AbstractTransformerWithContext`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.AbstractTransformerWithContext.html
+[`TransformerWithDefault`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.TransformerWithDefault.html
+[`TransformerWithDefaultAndContext`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.TransformerWithDefaultAndContext.html
 
 #### Iterate over Enumeration Literals
 
@@ -474,13 +476,13 @@ For the client's convenience, our SDK also implements the functions `stringifica
 If you are certain that your code deals with only correct literals, `stringification.must{enumeration name}ToString` will spare you a nullability check.
 For example, see [`stringification.modelingKindToString`] and [`stringification.mustModelingKindToString`].
 
-[`stringification.modelingKindToString`]: https://aas-core-works.github.io/aas-core3.1-typescript/functions/stringification.modelingKindToString.html
-[`stringification.mustModelingKindToString`]: https://aas-core-works.github.io/aas-core3.1-typescript/functions/stringification.mustModelingKindToString.html
+[`stringification.modelingKindToString`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/stringification.modelingKindToString.html
+[`stringification.mustModelingKindToString`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/stringification.mustModelingKindToString.html
 
 Here is a short example that illustrates how to loop over enumeration literals of the enumeration [`types.ModelingKind`] using the function [`types.overModelingKind`]:
 
-[`types.ModelingKind`]: https://aas-core-works.github.io/aas-core3.1-typescript/enums/types.ModelingKind.html
-[`types.overModelingKind`]: https://aas-core-works.github.io/aas-core3.1-typescript/functions/types.overModelingKind.html
+[`types.ModelingKind`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/enums/types.ModelingKind.html
+[`types.overModelingKind`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/types.overModelingKind.html
 
 ```typescript
 import * as aas from "@aas-core-works/aas-core3.1-typescript";
@@ -504,9 +506,9 @@ The verification logic is concentrated in the module [`verification`], and all i
 The function [`verification.verify`] will check that constraints in the given model element are satisfied, including the recursion into children elements.
 The function returns an [`IterableIterator`] of [`verification.VerificationError`]'s, which you can use for further processing (*e.g.*, report to the user).
 
-[`verification`]: https://aas-core-works.github.io/aas-core3.1-typescript/modules/verification.html
-[`verification.verify`]: https://aas-core-works.github.io/aas-core3.1-typescript/functions/verification.verify.html
-[`verification.VerificationError`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/verification.VerificationError.html
+[`verification`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/modules/verification.html
+[`verification.verify`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/verification.verify.html
+[`verification.VerificationError`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/verification.VerificationError.html
 
 Here is a short example snippet:
 
@@ -584,13 +586,13 @@ For a full list of exception, please see the description of the module [`types`]
 
 Our SDK handles the de/serialization of the AAS models from and to JSON format through the module [`jsonization`].
 
-[`jsonization`]: https://aas-core-works.github.io/aas-core3.1-typescript/modules/jsonization.html
+[`jsonization`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/modules/jsonization.html
 
 #### Serialize
 
 To serialize, you call the function [`jsonization.toJsonable`] on an instance of [`types.Class`] which will convert it to a JSON-able JavaScript object.
 
-[`jsonization.toJsonable`]: https://aas-core-works.github.io/aas-core3.1-typescript/functions/jsonization.toJsonable.html
+[`jsonization.toJsonable`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/jsonization.toJsonable.html
 
 Here is a snippet that converts the environment first into a JSON-able object, and next converts the JSON-able object to text:
 
@@ -648,7 +650,7 @@ Note that the SDK cannot de-serialize classes automatically as the discriminator
 Without the discriminator property provided, we thus cannot know the actual type of the instance just from the serialization.
 See [this sections on discriminators in AAS Specs] for more details. 
 
-[`jsonization.environmentFromJsonable`]: https://aas-core-works.github.io/aas-core3.1-typescript/functions/jsonization.environmentFromJsonable.html
+[`jsonization.environmentFromJsonable`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/jsonization.environmentFromJsonable.html
 [this sections on discriminators in AAS Specs]: https://github.com/admin-shell-io/aas-specs/tree/master/schemas/json#discriminator
 
 The functions `jsonization.{class name}FromJsonable` return an ["either" structure]: either the successfully de-serialized instance, or a de-serialization error, if there was any.
@@ -656,10 +658,10 @@ If there was an error, its property [`error`] will be set.
 Otherwise, the property [`value`] will contain the de-serialized instance.
 If you prefer an exception to be thrown in case of de-serialization errors, and do not want to check for [`error`] explicitly, then call the method [`mustValue`]. 
 
-["either" structure]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/common.Either.html
-[`error`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/common.Either.html#error
-[`value`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/common.Either.html#value
-[`mustValue`]: https://aas-core-works.github.io/aas-core3.1-typescript/classes/common.Either.html#mustValue
+["either" structure]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/common.Either.html
+[`error`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/common.Either.html#error
+[`value`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/common.Either.html#value
+[`mustValue`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/common.Either.html#mustValue
 
 We use the ["either" structure] (sometimes also called "disjoint union") instead of exceptions to avoid the costly stack unwinding. 
 Stack unwinding makes sense if you want since the line of code is irrelevant in case of de-serialization errors.   
@@ -716,13 +718,13 @@ for (const something of environment.descend()) {
 
 Our SDK handles the de/serialization of the AAS models from and to XML format through the module [`xmlization`].
 
-[`xmlization`]: https://aas-core-works.github.io/aas-core3.1-typescript/modules/xmlization.html
+[`xmlization`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/modules/xmlization.html
 
 #### Serialize
 
 To serialize, you call the function [`xmlization.toXmlString`] on an instance of [`types.Class`] which will convert it to an XML string.
 
-[`xmlization.toXmlString`]: https://aas-core-works.github.io/aas-core3.1-typescript/functions/xmlization.toXmlString.html
+[`xmlization.toXmlString`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/xmlization.toXmlString.html
 
 Here is a snippet that converts the environment to an XML string:
 
@@ -757,7 +759,7 @@ console.log(text);
 Our SDK can convert an XML string to an instance of [`types.Class`].
 To that end, you call [`xmlization.fromXmlString`].
 
-[`xmlization.fromXmlString`]: https://aas-core-works.github.io/aas-core3.1-typescript/functions/xmlization.fromXmlString.html
+[`xmlization.fromXmlString`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/xmlization.fromXmlString.html
 
 The function [`xmlization.fromXmlString`] returns an ["either" structure]: either the successfully de-serialized instance, or a de-serialization error, if there was any.
 If there was an error, its property [`error`] will be set.
@@ -879,7 +881,7 @@ However, [`Uint8Array`]'s are immutable, so any changes involve a copy-on-write.
 We deemed such cases to be rare in applications, but this is open for a debate.
 Please [create an issue] if your application needs mutable byte arrays so that we can discuss the alternatives.
 
-[create an issue]: https://github.com/aas-core-works/aas-core3.1-typescript/issues
+[create an issue]: https://github.com/eclipse-aascw/aas-core3.1-typescript/issues
 [`Uint8Array`]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array
 
 ### In-house Base64 De/coding
@@ -904,11 +906,24 @@ According to the same [paper on padding check], this vulnerability exists in sta
 
 ## Contributing Guide
 
+### Eclipse Contributor Agreement
+
+Before your contribution can be accepted, you must electronically sign the [Eclipse Contributor Agreement (ECA)].
+To do so, create an [Eclipse Foundation account] with the same email address you use for your git commits, and sign the ECA from your account page.
+The `eclipsefdn/eca` check on each pull request verifies this.
+
+[Eclipse Contributor Agreement (ECA)]: https://www.eclipse.org/legal/ECA.php
+[Eclipse Foundation account]: https://accounts.eclipse.org/user/register
+
+### Security Issues
+
+Do not report vulnerabilities through public issues; see [SECURITY.md](SECURITY.md).
+
 ### Issues
 
 Please report bugs or feature requests by [creating GitHub issues].
 
-[creating GitHub issues]: https://github.com/aas-core-works/aas-core3.1-typescript/issues
+[creating GitHub issues]: https://github.com/eclipse-aascw/aas-core3.1-typescript/issues
 
 ### In Code
 
@@ -917,7 +932,7 @@ If you want to contribute in code, pull requests are welcome!
 Please do [create a new issue] before you dive into coding.
 It can well be that we already started working on the feature, or that there are upstream or downstream complexities involved which you might not be aware of.
 
-[create a new issue]: https://github.com/aas-core-works/aas-core3.1-typescript/issues
+[create a new issue]: https://github.com/eclipse-aascw/aas-core3.1-typescript/issues
 
 ### SDK Code Generation
 
@@ -925,7 +940,7 @@ The biggest part of the code has been automatically generated by [aas-core-codeg
 It probably makes most sense to change the generator rather than add new functionality.
 However, this needs to be decided on a case-by-case basis.
 
-[aas-core-codegen]: https://github.com/aas-core-works/aas-core-codegen
+[aas-core-codegen]: https://github.com/eclipse-aascw/aas-core-codegen
 
 To re-generate the code:
 

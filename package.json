@@ -4,7 +4,7 @@
   "version": "1.0.1",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aas-core-works/aas-core3.1-typescript"
+    "url": "git+https://github.com/eclipse-aascw/aas-core3.1-typescript.git"
   },
   "keywords": [
     "Asset",
@@ -20,9 +20,9 @@
   "author": "Marko Ristin-Kaufmann",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/aas-core-works/aas-core3.1-typescript/issues"
+    "url": "https://github.com/eclipse-aascw/aas-core3.1-typescript/issues"
   },
-  "homepage": "https://github.com/aas-core-works/aas-core3.1-typescript/issues",
+  "homepage": "https://github.com/eclipse-aascw/aas-core3.1-typescript#readme",
   "scripts": {
     "build:esm": "cross-env BABEL_ENV=esmUnbundled babel src --extensions '.ts' --out-dir 'dist/lib/esm' --source-maps",
     "build:cjs": "cross-env BABEL_ENV=cjs babel src --extensions '.ts' --out-dir 'dist/lib/cjs' --source-maps",

@@ -11,6 +11,8 @@ version = 1
 path = [
     "AUTHORS",
     "README.md",
+    "NOTICE.md",
+    "SECURITY.md",
     "package.json",
     "package-lock.json",
     "tsconfig.json",

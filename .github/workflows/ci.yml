@@ -43,7 +43,7 @@ jobs:
           AAS_CORE3_1_TYPESCRIPT_TEST_DATA_DIR: test_data
 
       - name: Coveralls GitHub Action
-        if: github.repository == 'aas-core-works/aas-core3.1-typescript' && matrix.node-version == '14.x'
+        if: github.repository == 'eclipse-aascw/aas-core3.1-typescript' && matrix.node-version == '14.x'
         uses: coverallsapp/github-action@master
         with:
           github-token: ${{ github.token }}
