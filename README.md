@@ -90,7 +90,7 @@ Otherwise, if the property is set, the actual value of the property will be retu
 
 For example, see [`types.IHasKind.kindOrDefault`].
 
-[`types.IHasKind.kindOrDefault`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/interfaces/types.IHasKind.html#kindOrDefault
+[`types.IHasKind.kindOrDefault`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/interfaces/types.IHasKind.html#kindordefault
 
 #### Example: Create an Environment with a Submodel
 
@@ -210,10 +210,10 @@ if (aas.types.isProperty(someElement)) {
 [`types.Property`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.Property.html
 [Iterate and Transform]: #iterate-and-transform
 [`types.asProperty`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/types.asProperty.html
-[`types.asBlob`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/types.asBlob.html
+[`types.asBlob`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/types.asBlob.html
 [TypeScript type assertions]: https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions
 [`types.isProperty`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/types.isProperty.html
-[`types.isBlob`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/types.isBlob.html
+[`types.isBlob`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/types.isBlob.html
 
 The `is*` and `as*` functions assume that you know the expected type in the check ahead of time.
 This does not work if you use a prototype to define a type, or want to check whether two instances share the same type, since you can not extract the type information from an instance.
@@ -264,13 +264,13 @@ Otherwise, it will yield from the actual property value.
 For example, see [`types.Environment.overSubmodelsOrEmpty`].
 
 [`IterableIterator`]: https://www.typescriptlang.org/docs/handbook/iterators-and-generators.html
-[`types.Environment.overSubmodelsOrEmpty`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.Environment.html#overSubmodelsOrEmpty
+[`types.Environment.overSubmodelsOrEmpty`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.Environment.html#oversubmodelsorempty
 
 #### `descend` and `descendOnce`
 
 If you are writing a simple script and do not care about the performance, the SDK provides two methods in the most abstract class [`types.Class`], [`descendOnce`] and [`descend`], which you can use to loop through the instances.
 
-[`descendOnce`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.Class.html#descendOnce
+[`descendOnce`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.Class.html#descendonce
 [`descend`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/types.Class.html#descend
 
 Both [`descendOnce`] and [`descend`] iterate over referenced children of an instance of [`types.Class`].
@@ -474,21 +474,21 @@ If you want to obtain the string representation of the literal, we provide the [
 The functions `stringification.{enumeration name}ToString` gives you back either the string representation of the literal, or `null` if the literal was invalid.
 For the client's convenience, our SDK also implements the functions `stringification.must{enumeration name}ToString` which returns the string representation, or throws an error.
 If you are certain that your code deals with only correct literals, `stringification.must{enumeration name}ToString` will spare you a nullability check.
-For example, see [`stringification.modelingKindToString`] and [`stringification.mustModelingKindToString`].
+For example, see [`stringification.modellingKindToString`] and [`stringification.mustModellingKindToString`].
 
-[`stringification.modelingKindToString`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/stringification.modelingKindToString.html
-[`stringification.mustModelingKindToString`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/stringification.mustModelingKindToString.html
+[`stringification.modellingKindToString`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/stringification.modellingKindToString.html
+[`stringification.mustModellingKindToString`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/stringification.mustModellingKindToString.html
 
-Here is a short example that illustrates how to loop over enumeration literals of the enumeration [`types.ModelingKind`] using the function [`types.overModelingKind`]:
+Here is a short example that illustrates how to loop over enumeration literals of the enumeration [`types.ModellingKind`] using the function [`types.overModellingKind`]:
 
-[`types.ModelingKind`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/enums/types.ModelingKind.html
-[`types.overModelingKind`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/types.overModelingKind.html
+[`types.ModellingKind`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/enums/types.ModellingKind.html
+[`types.overModellingKind`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/functions/types.overModellingKind.html
 
 ```typescript
 import * as aas from "@aas-core-works/aas-core3.1-typescript";
 
-for (const literal of aas.types.overModelingKind()) {
-  const asString = aas.stringification.mustModelingKindToString(literal);
+for (const literal of aas.types.overModellingKind()) {
+  const asString = aas.stringification.mustModellingKindToString(literal);
   console.log(
     `${literal} ${typeof (literal)} ${asString}`
   );
@@ -661,7 +661,7 @@ If you prefer an exception to be thrown in case of de-serialization errors, and 
 ["either" structure]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/common.Either.html
 [`error`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/common.Either.html#error
 [`value`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/common.Either.html#value
-[`mustValue`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/common.Either.html#mustValue
+[`mustValue`]: https://eclipse-aascw.github.io/aas-core3.1-typescript/classes/common.Either.html#mustvalue
 
 We use the ["either" structure] (sometimes also called "disjoint union") instead of exceptions to avoid the costly stack unwinding. 
 Stack unwinding makes sense if you want since the line of code is irrelevant in case of de-serialization errors.   
