@@ -12,7 +12,6 @@ from typing import Dict, Union
 
 import requests
 
-
 GITHUB_API = "https://api.github.com"
 OWNER = "aas-core-works"
 REPO = "aas-core-meta"
