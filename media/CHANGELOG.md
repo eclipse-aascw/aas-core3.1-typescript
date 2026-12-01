@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0 (2026-12-01)
+
+* Fix `import` of the package in Node.js: the ES module build used
+  extension-less relative imports, which Node.js does not resolve, so only
+  `require` worked. The ES module files are now `.mjs`.
+* Compile the JavaScript to ES2020 instead of ES5 (CommonJS build), the same
+  target as the dependency xmlsax-typescript
+* Remove the rollup bundles `dist/bundles/bundle.esm(.min).js`, which were not
+  part of the package exports
+* Build with tsup and test with vitest instead of Babel, rollup and jest;
+  test on Node.js 22 and 24
+
 ## 1.0.2 (2026-12-01)
 
 * Accept an XML declaration and processing instructions before the root element in `fromXmlString` (#8)
