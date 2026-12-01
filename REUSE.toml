@@ -11,6 +11,7 @@ version = 1
 path = [
     "AUTHORS",
     "README.md",
+    "CHANGELOG.md",
     "NOTICE.md",
     "SECURITY.md",
     "package.json",

@@ -29,7 +29,7 @@ Please see the [Changelog] for the list of changes between versions.
 [API documentation]: https://eclipse-aascw.github.io/aas-core3.1-typescript
 [Design Decisions]: #design-decisions
 [contributing guide]: #contributing-guide
-[changelog]: #changelog
+[changelog]: CHANGELOG.md
 
 ## Getting Started
 
@@ -1031,9 +1031,3 @@ The commit messages follow the guidelines from https://chris.beams.io/posts/git-
 * Use the imperative mood in the subject line,
 * Wrap the body at 72 characters, and
 * Use the body to explain *what* and *why* (instead of *how*).
-
-## Changelog
-
-### 1.0.0-rc.1 (2025-12-09)
-
-* Initial version, ready for the first reviews
