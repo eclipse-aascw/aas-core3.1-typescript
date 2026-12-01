@@ -2,6 +2,7 @@
 
 ## 1.0.2 (2026-12-01)
 
+* Accept an XML declaration and processing instructions before the root element in `fromXmlString` (#8)
 * Depend on xmlsax-typescript 1.0.1 instead of the release candidate 1.0.0-rc.2
 * Move the repository to the Eclipse AAS Core Works project
   (https://github.com/eclipse-aascw/aas-core3.1-typescript), and update the package metadata and links
