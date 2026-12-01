@@ -17,6 +17,7 @@ path = [
     "package.json",
     "package-lock.json",
     "tsconfig.json",
+    "tsconfig.test.json",
     ".prettierrc",
 ]
 precedence = "aggregate"

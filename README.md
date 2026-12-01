@@ -991,7 +991,7 @@ After this command, the documentation is available in `doc-local` directory.
 Please run:
 
 ```
-npm run lint && npm run build && npm run test
+npm run lint && npm run typecheck && npm run build && npm run test
 ```
 
 ... before every commit.
