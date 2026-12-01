@@ -21,6 +21,7 @@ import {
   CommentToken,
   EndToken,
   OpenTagToken,
+  ProcessingInstructionToken,
   TextToken,
   XmlAnyToken,
   XmlSaxParser
@@ -276,7 +277,14 @@ function tokenizeXml(
 function readRequiredRootOpenTag(
   cursor: XmlCursor
 ): AasCommon.Either<OpenTagToken, DeserializationError> {
+  // Skip the prolog before the root element, *i.e.*, the XML declaration,
+  // the processing instructions, the comments and the whitespace. Backported
+  // from aas-core-codegen main (not yet released), see issue #8.
   cursor.skipIgnorable();
+  while (cursor.current() instanceof ProcessingInstructionToken) {
+    cursor.advance();
+    cursor.skipIgnorable();
+  }
 
   const token = cursor.current();
   if (token === null) {

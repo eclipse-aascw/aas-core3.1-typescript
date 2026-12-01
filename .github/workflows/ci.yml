@@ -17,14 +17,14 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [14.x, 16.x, 18.x]
+        node-version: [20.x, 22.x, 24.x]
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
         with:
           # NOTE (mristin, 2022-12-10):
           # For why we set these variables, see this StackOverflow answer:
@@ -43,7 +43,7 @@ jobs:
           AAS_CORE3_1_TYPESCRIPT_TEST_DATA_DIR: test_data
 
       - name: Coveralls GitHub Action
-        if: github.repository == 'eclipse-aascw/aas-core3.1-typescript' && matrix.node-version == '14.x'
+        if: github.repository == 'eclipse-aascw/aas-core3.1-typescript' && matrix.node-version == '22.x'
         uses: coverallsapp/github-action@master
         with:
           github-token: ${{ github.token }}
