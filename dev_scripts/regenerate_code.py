@@ -89,8 +89,7 @@ const BASE64_CHARS = """,
     (
         "note in base64Encode",
         re.compile(re.escape(_BASE64_ENCODE_SIGNATURE) + _BASE64_OLD_NOTE),
-        _BASE64_ENCODE_SIGNATURE
-        + """\
+        _BASE64_ENCODE_SIGNATURE + """\
   // NOTE (mristin):
   // This implementation has been adapted from the encode function of
   // base64-arraybuffer, see the snippet header above.
@@ -99,8 +98,7 @@ const BASE64_CHARS = """,
     (
         "note in base64Decode",
         re.compile(re.escape(_BASE64_DECODE_SIGNATURE) + _BASE64_OLD_NOTE),
-        _BASE64_DECODE_SIGNATURE
-        + """\
+        _BASE64_DECODE_SIGNATURE + """\
   // NOTE (mristin):
   // This implementation has been adapted from the decode function of
   // base64-arraybuffer and extended with input validation, see the snippet header

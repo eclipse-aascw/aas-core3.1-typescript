@@ -15,7 +15,6 @@ import subprocess
 import sys
 from typing import Optional, Mapping, Sequence
 
-
 # pylint: disable=unnecessary-comprehension
 
 
