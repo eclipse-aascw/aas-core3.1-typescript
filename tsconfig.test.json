@@ -2,7 +2,6 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "noEmit": true,
-    // vitest ships its types for the bundler resolution only.
     "module": "esnext",
     "moduleResolution": "bundler",
     "emitDeclarationOnly": false,

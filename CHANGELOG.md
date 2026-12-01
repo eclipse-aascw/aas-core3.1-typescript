@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (unreleased)
+## 1.1.0 (2026-12-01)
 
 * Fix `import` of the package in Node.js: the ES module build used
   extension-less relative imports, which Node.js does not resolve, so only
