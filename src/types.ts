@@ -2043,12 +2043,7 @@ export class SpecificAssetId extends Class implements IHasSemantics {
  */
 export class Submodel
   extends Class
-  implements
-    IIdentifiable,
-    IHasKind,
-    IHasSemantics,
-    IQualifiable,
-    IHasDataSpecification
+  implements IIdentifiable, IHasKind, IHasSemantics, IQualifiable, IHasDataSpecification
 {
   /**
    * Indicate the runtime model type of the instance.
@@ -2471,10 +2466,7 @@ export class Submodel
  */
 // eslint-disable-next-line @typescript-eslint/no-empty-interface
 export interface ISubmodelElement
-  extends IReferable,
-    IHasSemantics,
-    IQualifiable,
-    IHasDataSpecification {
+  extends IReferable, IHasSemantics, IQualifiable, IHasDataSpecification {
   // Intentionally empty.
 }
 

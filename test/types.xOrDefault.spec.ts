@@ -21,7 +21,10 @@ import * as TestCommonJsonization from "./commonJsonization";
  * Represent explicitly a literal of an enumeration.
  */
 class EnumerationLiteral {
-  constructor(public enumerationName: string, public literalName) {
+  constructor(
+    public enumerationName: string,
+    public literalName
+  ) {
     // Intentionally empty.
   }
 

@@ -2172,12 +2172,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
     that: AasTypes.Extension,
     context: boolean
   ): IterableIterator<VerificationError> {
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -2197,12 +2195,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.value !== null) ||
-        valueConsistentWithXsdType(that.value, that.valueTypeOrDefault())
-      )
-    ) {
+    if (!(
+      !(that.value !== null) ||
+      valueConsistentWithXsdType(that.value, that.valueTypeOrDefault())
+    )) {
       yield new VerificationError("The value must match the value type.");
     }
 
@@ -2261,12 +2257,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
     that: AasTypes.AdministrativeInformation,
     context: boolean
   ): IterableIterator<VerificationError> {
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
@@ -2334,12 +2328,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
     that: AasTypes.Qualifier,
     context: boolean
   ): IterableIterator<VerificationError> {
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -2353,11 +2345,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.value !== null) || valueConsistentWithXsdType(that.value, that.valueType)
-      )
-    ) {
+    if (!(
+      !(that.value !== null) || valueConsistentWithXsdType(that.value, that.valueType)
+    )) {
       yield new VerificationError(
         "Constraint AASd-020: The value shall be consistent to " +
           "the data type as defined in value type."
@@ -2433,11 +2423,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
-      )
-    ) {
+    if (!(
+      !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
+    )) {
       yield new VerificationError("Description must specify unique languages.");
     }
 
@@ -2447,20 +2435,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
-      )
-    ) {
+    if (!(
+      !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
+    )) {
       yield new VerificationError("Display name must specify unique languages.");
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
@@ -2473,27 +2457,23 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.derivedFrom !== null) ||
-        isModelReferenceTo(that.derivedFrom, AasTypes.KeyTypes.AssetAdministrationShell)
-      )
-    ) {
+    if (!(
+      !(that.derivedFrom !== null) ||
+      isModelReferenceTo(that.derivedFrom, AasTypes.KeyTypes.AssetAdministrationShell)
+    )) {
       yield new VerificationError(
         "Derived-from must be a model reference to an asset " + "administration shell."
       );
     }
 
-    if (
-      !(
-        !(that.submodels !== null) ||
-        AasCommon.every(
-          AasCommon.map(that.submodels, (reference) =>
-            isModelReferenceTo(reference, AasTypes.KeyTypes.Submodel)
-          )
+    if (!(
+      !(that.submodels !== null) ||
+      AasCommon.every(
+        AasCommon.map(that.submodels, (reference) =>
+          isModelReferenceTo(reference, AasTypes.KeyTypes.Submodel)
         )
       )
-    ) {
+    )) {
       yield new VerificationError(
         "All submodels must be model references to a submodel."
       );
@@ -2609,21 +2589,19 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
     that: AasTypes.AssetInformation,
     context: boolean
   ): IterableIterator<VerificationError> {
-    if (
-      !(
-        !(that.specificAssetIds !== null) ||
-        AasCommon.every(
-          AasCommon.map(
-            that.specificAssetIds,
-            (specificAssetId) =>
-              specificAssetId.name != "globalAssetId" ||
-              (that.globalAssetId !== null &&
-                specificAssetId.name == "globalAssetId" &&
-                specificAssetId.value == that.globalAssetId)
-          )
+    if (!(
+      !(that.specificAssetIds !== null) ||
+      AasCommon.every(
+        AasCommon.map(
+          that.specificAssetIds,
+          (specificAssetId) =>
+            specificAssetId.name != "globalAssetId" ||
+            (that.globalAssetId !== null &&
+              specificAssetId.name == "globalAssetId" &&
+              specificAssetId.value == that.globalAssetId)
         )
       )
-    ) {
+    )) {
       yield new VerificationError(
         "Constraint AASd-116: ``globalAssetId`` is a reserved key. " +
           "If used as value for the name of specific asset ID then " +
@@ -2632,12 +2610,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        (that.globalAssetId !== null || that.specificAssetIds !== null) &&
-        (!(that.specificAssetIds !== null) || that.specificAssetIds.length >= 1)
-      )
-    ) {
+    if (!(
+      (that.globalAssetId !== null || that.specificAssetIds !== null) &&
+      (!(that.specificAssetIds !== null) || that.specificAssetIds.length >= 1)
+    )) {
       yield new VerificationError(
         "Constraint AASd-131: Either the global asset ID shall be " +
           "defined or at least one specific asset ID."
@@ -2710,12 +2686,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
     that: AasTypes.SpecificAssetId,
     context: boolean
   ): IterableIterator<VerificationError> {
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -2729,12 +2703,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.externalSubjectId !== null) ||
-        that.externalSubjectId.type == AasTypes.ReferenceTypes.ExternalReference
-      )
-    ) {
+    if (!(
+      !(that.externalSubjectId !== null) ||
+      that.externalSubjectId.type == AasTypes.ReferenceTypes.ExternalReference
+    )) {
       yield new VerificationError(
         "Constraint AASd-133: External subject ID shall be " + "an external reference."
       );
@@ -2810,11 +2782,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
-      )
-    ) {
+    if (!(
+      !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
+    )) {
       yield new VerificationError("Description must specify unique languages.");
     }
 
@@ -2824,20 +2794,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
-      )
-    ) {
+    if (!(
+      !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
+    )) {
       yield new VerificationError("Display name must specify unique languages.");
     }
 
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -2864,12 +2830,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
@@ -2882,14 +2846,12 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.submodelElements !== null) ||
-        AasCommon.every(
-          AasCommon.map(that.submodelElements, (item) => item.idShort !== null)
-        )
+    if (!(
+      !(that.submodelElements !== null) ||
+      AasCommon.every(
+        AasCommon.map(that.submodelElements, (item) => item.idShort !== null)
       )
-    ) {
+    )) {
       yield new VerificationError(
         "ID-shorts need to be defined for all the items of submodel " +
           "elements according to AASd-117 (ID-short of Referables not " +
@@ -2898,9 +2860,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(!(that.submodelElements !== null) || idShortsAreUnique(that.submodelElements))
-    ) {
+    if (!(
+      !(that.submodelElements !== null) || idShortsAreUnique(that.submodelElements)
+    )) {
       yield new VerificationError(
         "Constraint AASd-022: ID-short of non-identifiable " +
           "referables within the same name space shall be unique " +
@@ -2908,27 +2870,24 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.submodelElements !== null) ||
-        !(that.kindOrDefault() != AasTypes.ModellingKind.Template) ||
-        AasCommon.every(
-          AasCommon.map(
-            that.submodelElements,
-            (submodelElement) =>
-              !(submodelElement.qualifiers !== null) ||
-              AasCommon.every(
-                AasCommon.map(
-                  submodelElement.qualifiers,
-                  (qualifier) =>
-                    qualifier.kindOrDefault() !=
-                    AasTypes.QualifierKind.TemplateQualifier
-                )
+    if (!(
+      !(that.submodelElements !== null) ||
+      !(that.kindOrDefault() != AasTypes.ModellingKind.Template) ||
+      AasCommon.every(
+        AasCommon.map(
+          that.submodelElements,
+          (submodelElement) =>
+            !(submodelElement.qualifiers !== null) ||
+            AasCommon.every(
+              AasCommon.map(
+                submodelElement.qualifiers,
+                (qualifier) =>
+                  qualifier.kindOrDefault() != AasTypes.QualifierKind.TemplateQualifier
               )
-          )
+            )
         )
       )
-    ) {
+    )) {
       yield new VerificationError(
         "Constraint AASd-129: If any qualifier kind value of " +
           "a Submodel element qualifier (attribute qualifier inherited " +
@@ -2939,19 +2898,17 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.qualifiers !== null) ||
-        !AasCommon.some(
-          AasCommon.map(
-            that.qualifiers,
-            (qualifier) =>
-              qualifier.kindOrDefault() == AasTypes.QualifierKind.TemplateQualifier
-          )
-        ) ||
-        that.kindOrDefault() == AasTypes.ModellingKind.Template
-      )
-    ) {
+    if (!(
+      !(that.qualifiers !== null) ||
+      !AasCommon.some(
+        AasCommon.map(
+          that.qualifiers,
+          (qualifier) =>
+            qualifier.kindOrDefault() == AasTypes.QualifierKind.TemplateQualifier
+        )
+      ) ||
+      that.kindOrDefault() == AasTypes.ModellingKind.Template
+    )) {
       yield new VerificationError(
         "Constraint AASd-119: If any qualifier kind value of " +
           "a qualifiable qualifier is equal to template qualifier and " +
@@ -3115,11 +3072,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
-      )
-    ) {
+    if (!(
+      !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
+    )) {
       yield new VerificationError("Description must specify unique languages.");
     }
 
@@ -3129,20 +3084,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
-      )
-    ) {
+    if (!(
+      !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
+    )) {
       yield new VerificationError("Display name must specify unique languages.");
     }
 
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -3169,12 +3120,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
@@ -3324,11 +3273,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
-      )
-    ) {
+    if (!(
+      !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
+    )) {
       yield new VerificationError("Description must specify unique languages.");
     }
 
@@ -3338,20 +3285,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
-      )
-    ) {
+    if (!(
+      !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
+    )) {
       yield new VerificationError("Display name must specify unique languages.");
     }
 
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -3378,12 +3321,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
@@ -3396,19 +3337,17 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.value !== null && that.semanticIdListElement !== null) ||
-        AasCommon.every(
-          AasCommon.map(
-            that.value,
-            (child) =>
-              !(child.semanticId !== null) ||
-              referenceKeyValuesEqual(child.semanticId, that.semanticIdListElement)
-          )
+    if (!(
+      !(that.value !== null && that.semanticIdListElement !== null) ||
+      AasCommon.every(
+        AasCommon.map(
+          that.value,
+          (child) =>
+            !(child.semanticId !== null) ||
+            referenceKeyValuesEqual(child.semanticId, that.semanticIdListElement)
         )
       )
-    ) {
+    )) {
       yield new VerificationError(
         "Constraint AASd-107: If a first level child element has " +
           "a semantic ID it shall be identical to semantic ID list " +
@@ -3416,25 +3355,23 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(!(that.value !== null) || submodelElementsHaveIdenticalSemanticIds(that.value))
-    ) {
+    if (!(
+      !(that.value !== null) || submodelElementsHaveIdenticalSemanticIds(that.value)
+    )) {
       yield new VerificationError(
         "Constraint AASd-114: If two first level child elements have " +
           "a semantic ID then they shall be identical."
       );
     }
 
-    if (
-      !(
-        !(that.value !== null) ||
-        AasCommon.every(
-          AasCommon.map(that.value, (element) =>
-            submodelElementIsOfType(element, that.typeValueListElement)
-          )
+    if (!(
+      !(that.value !== null) ||
+      AasCommon.every(
+        AasCommon.map(that.value, (element) =>
+          submodelElementIsOfType(element, that.typeValueListElement)
         )
       )
-    ) {
+    )) {
       yield new VerificationError(
         "Constraint AASd-108: All first level child elements shall " +
           "have the same submodel element type as specified in type " +
@@ -3442,17 +3379,15 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
+    if (!(
       !(
-        !(
-          that.value !== null &&
-          (that.typeValueListElement == AasTypes.AasSubmodelElements.Property ||
-            that.typeValueListElement == AasTypes.AasSubmodelElements.Range)
-        ) ||
-        (that.valueTypeListElement !== null &&
-          propertiesOrRangesHaveValueType(that.value, that.valueTypeListElement))
-      )
-    ) {
+        that.value !== null &&
+        (that.typeValueListElement == AasTypes.AasSubmodelElements.Property ||
+          that.typeValueListElement == AasTypes.AasSubmodelElements.Range)
+      ) ||
+      (that.valueTypeListElement !== null &&
+        propertiesOrRangesHaveValueType(that.value, that.valueTypeListElement))
+    )) {
       yield new VerificationError(
         "Constraint AASd-109: If type value list element is equal to " +
           "Property or Range value type list element shall be set and " +
@@ -3616,11 +3551,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
-      )
-    ) {
+    if (!(
+      !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
+    )) {
       yield new VerificationError("Description must specify unique languages.");
     }
 
@@ -3630,20 +3563,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
-      )
-    ) {
+    if (!(
+      !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
+    )) {
       yield new VerificationError("Display name must specify unique languages.");
     }
 
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -3670,12 +3599,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
@@ -3688,12 +3615,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.value !== null) ||
-        AasCommon.every(AasCommon.map(that.value, (item) => item.idShort !== null))
-      )
-    ) {
+    if (!(
+      !(that.value !== null) ||
+      AasCommon.every(AasCommon.map(that.value, (item) => item.idShort !== null))
+    )) {
       yield new VerificationError(
         "ID-shorts need to be defined for all the items of value " +
           "according to AASd-117 (ID-short of Referables not being " +
@@ -3847,11 +3772,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
-      )
-    ) {
+    if (!(
+      !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
+    )) {
       yield new VerificationError("Description must specify unique languages.");
     }
 
@@ -3861,20 +3784,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
-      )
-    ) {
+    if (!(
+      !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
+    )) {
       yield new VerificationError("Display name must specify unique languages.");
     }
 
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -3901,23 +3820,19 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
       );
     }
 
-    if (
-      !(
-        !(that.value !== null) || valueConsistentWithXsdType(that.value, that.valueType)
-      )
-    ) {
+    if (!(
+      !(that.value !== null) || valueConsistentWithXsdType(that.value, that.valueType)
+    )) {
       yield new VerificationError("Value must be consistent with the value type.");
     }
 
@@ -4064,11 +3979,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
-      )
-    ) {
+    if (!(
+      !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
+    )) {
       yield new VerificationError("Description must specify unique languages.");
     }
 
@@ -4078,20 +3991,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
-      )
-    ) {
+    if (!(
+      !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
+    )) {
       yield new VerificationError("Display name must specify unique languages.");
     }
 
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -4118,12 +4027,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
@@ -4288,11 +4195,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
-      )
-    ) {
+    if (!(
+      !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
+    )) {
       yield new VerificationError("Description must specify unique languages.");
     }
 
@@ -4302,20 +4207,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
-      )
-    ) {
+    if (!(
+      !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
+    )) {
       yield new VerificationError("Display name must specify unique languages.");
     }
 
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -4342,27 +4243,25 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
       );
     }
 
-    if (
-      !(!(that.max !== null) || valueConsistentWithXsdType(that.max, that.valueType))
-    ) {
+    if (!(
+      !(that.max !== null) || valueConsistentWithXsdType(that.max, that.valueType)
+    )) {
       yield new VerificationError("Max must be consistent with the value type.");
     }
 
-    if (
-      !(!(that.min !== null) || valueConsistentWithXsdType(that.min, that.valueType))
-    ) {
+    if (!(
+      !(that.min !== null) || valueConsistentWithXsdType(that.min, that.valueType)
+    )) {
       yield new VerificationError("Min must be consistent with the value type.");
     }
 
@@ -4509,11 +4408,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
-      )
-    ) {
+    if (!(
+      !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
+    )) {
       yield new VerificationError("Description must specify unique languages.");
     }
 
@@ -4523,20 +4420,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
-      )
-    ) {
+    if (!(
+      !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
+    )) {
       yield new VerificationError("Display name must specify unique languages.");
     }
 
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -4563,12 +4456,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
@@ -4711,11 +4602,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
-      )
-    ) {
+    if (!(
+      !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
+    )) {
       yield new VerificationError("Description must specify unique languages.");
     }
 
@@ -4725,20 +4614,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
-      )
-    ) {
+    if (!(
+      !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
+    )) {
       yield new VerificationError("Display name must specify unique languages.");
     }
 
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -4765,12 +4650,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
@@ -4920,11 +4803,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
-      )
-    ) {
+    if (!(
+      !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
+    )) {
       yield new VerificationError("Description must specify unique languages.");
     }
 
@@ -4934,20 +4815,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
-      )
-    ) {
+    if (!(
+      !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
+    )) {
       yield new VerificationError("Display name must specify unique languages.");
     }
 
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -4974,12 +4851,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
@@ -5129,11 +5004,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
-      )
-    ) {
+    if (!(
+      !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
+    )) {
       yield new VerificationError("Description must specify unique languages.");
     }
 
@@ -5143,20 +5016,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
-      )
-    ) {
+    if (!(
+      !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
+    )) {
       yield new VerificationError("Display name must specify unique languages.");
     }
 
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -5183,12 +5052,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
@@ -5201,14 +5068,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.annotations !== null) ||
-        AasCommon.every(
-          AasCommon.map(that.annotations, (item) => item.idShort !== null)
-        )
-      )
-    ) {
+    if (!(
+      !(that.annotations !== null) ||
+      AasCommon.every(AasCommon.map(that.annotations, (item) => item.idShort !== null))
+    )) {
       yield new VerificationError(
         "ID-shorts need to be defined for all the items of " +
           "annotations according to AASd-117 (ID-short of Referables " +
@@ -5372,11 +5235,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
-      )
-    ) {
+    if (!(
+      !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
+    )) {
       yield new VerificationError("Description must specify unique languages.");
     }
 
@@ -5386,20 +5247,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
-      )
-    ) {
+    if (!(
+      !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
+    )) {
       yield new VerificationError("Display name must specify unique languages.");
     }
 
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -5426,12 +5283,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
@@ -5444,12 +5299,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.statements !== null) ||
-        AasCommon.every(AasCommon.map(that.statements, (item) => item.idShort !== null))
-      )
-    ) {
+    if (!(
+      !(that.statements !== null) ||
+      AasCommon.every(AasCommon.map(that.statements, (item) => item.idShort !== null))
+    )) {
       yield new VerificationError(
         "ID-shorts need to be defined for all the items of " +
           "statements according to AASd-117 (ID-short of Referables " +
@@ -5458,16 +5311,14 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.entityType !== null) ||
-        !(that.entityType == AasTypes.EntityType.SelfManagedEntity) ||
-        (that.globalAssetId !== null && that.specificAssetIds === null) ||
-        (that.globalAssetId === null &&
-          that.specificAssetIds !== null &&
-          that.specificAssetIds.length >= 1)
-      )
-    ) {
+    if (!(
+      !(that.entityType !== null) ||
+      !(that.entityType == AasTypes.EntityType.SelfManagedEntity) ||
+      (that.globalAssetId !== null && that.specificAssetIds === null) ||
+      (that.globalAssetId === null &&
+        that.specificAssetIds !== null &&
+        that.specificAssetIds.length >= 1)
+    )) {
       yield new VerificationError(
         "Constraint AASd-014: Either the attribute global asset ID " +
           "or specific asset ID must be set if Entity/entityType is " +
@@ -5624,12 +5475,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
     that: AasTypes.EventPayload,
     context: boolean
   ): IterableIterator<VerificationError> {
-    if (
-      !(
-        isModelReferenceTo(that.source, AasTypes.KeyTypes.EventElement) ||
-        isModelReferenceTo(that.source, AasTypes.KeyTypes.BasicEventElement)
-      )
-    ) {
+    if (!(
+      isModelReferenceTo(that.source, AasTypes.KeyTypes.EventElement) ||
+      isModelReferenceTo(that.source, AasTypes.KeyTypes.BasicEventElement)
+    )) {
       yield new VerificationError(
         "Source must be a model reference to an Event element."
       );
@@ -5723,11 +5572,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
-      )
-    ) {
+    if (!(
+      !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
+    )) {
       yield new VerificationError("Description must specify unique languages.");
     }
 
@@ -5737,20 +5584,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
-      )
-    ) {
+    if (!(
+      !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
+    )) {
       yield new VerificationError("Display name must specify unique languages.");
     }
 
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -5777,12 +5620,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
@@ -5799,12 +5640,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       yield new VerificationError("Observed must be a model reference to a referable.");
     }
 
-    if (
-      !(
-        !(that.messageBroker !== null) ||
-        isModelReferenceToReferable(that.messageBroker)
-      )
-    ) {
+    if (!(
+      !(that.messageBroker !== null) || isModelReferenceToReferable(that.messageBroker)
+    )) {
       yield new VerificationError(
         "Message broker must be a model reference to a referable."
       );
@@ -5979,11 +5817,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
-      )
-    ) {
+    if (!(
+      !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
+    )) {
       yield new VerificationError("Description must specify unique languages.");
     }
 
@@ -5993,20 +5829,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
-      )
-    ) {
+    if (!(
+      !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
+    )) {
       yield new VerificationError("Display name must specify unique languages.");
     }
 
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -6033,12 +5865,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
@@ -6269,11 +6099,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
-      )
-    ) {
+    if (!(
+      !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
+    )) {
       yield new VerificationError("Description must specify unique languages.");
     }
 
@@ -6283,20 +6111,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
-      )
-    ) {
+    if (!(
+      !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
+    )) {
       yield new VerificationError("Display name must specify unique languages.");
     }
 
-    if (
-      !(
-        !(that.supplementalSemanticIds !== null) ||
-        that.supplementalSemanticIds.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.supplementalSemanticIds !== null) ||
+      that.supplementalSemanticIds.length >= 1
+    )) {
       yield new VerificationError(
         "Supplemental semantic IDs must be either not set or have at " +
           "least one item."
@@ -6323,12 +6147,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
@@ -6464,11 +6286,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
-      )
-    ) {
+    if (!(
+      !(that.description !== null) || langStringsHaveUniqueLanguages(that.description)
+    )) {
       yield new VerificationError("Description must specify unique languages.");
     }
 
@@ -6478,20 +6298,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
-      )
-    ) {
+    if (!(
+      !(that.displayName !== null) || langStringsHaveUniqueLanguages(that.displayName)
+    )) {
       yield new VerificationError("Display name must specify unique languages.");
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        that.embeddedDataSpecifications.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      that.embeddedDataSpecifications.length >= 1
+    )) {
       yield new VerificationError(
         "Embedded data specifications must be either not set or have " +
           "at least one item."
@@ -6504,15 +6320,13 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.embeddedDataSpecifications !== null) ||
-        dataSpecificationIec61360sHaveDefinitionAtLeastInEnglish(
-          that.embeddedDataSpecifications
-        ) ||
-        dataSpecificationIec61360sHaveValue(that.embeddedDataSpecifications)
-      )
-    ) {
+    if (!(
+      !(that.embeddedDataSpecifications !== null) ||
+      dataSpecificationIec61360sHaveDefinitionAtLeastInEnglish(
+        that.embeddedDataSpecifications
+      ) ||
+      dataSpecificationIec61360sHaveValue(that.embeddedDataSpecifications)
+    )) {
       yield new VerificationError(
         "Constraint AASc-3a-008: For a concept description using " +
           "data specification template IEC 61360, the definition is " +
@@ -6521,15 +6335,13 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
+    if (!(
       !(
-        !(
-          that.category !== null &&
-          that.category == "QUALIFIER_TYPE" &&
-          that.embeddedDataSpecifications !== null
-        ) || dataSpecificationIec61360sHaveDataType(that.embeddedDataSpecifications)
-      )
-    ) {
+        that.category !== null &&
+        that.category == "QUALIFIER_TYPE" &&
+        that.embeddedDataSpecifications !== null
+      ) || dataSpecificationIec61360sHaveDataType(that.embeddedDataSpecifications)
+    )) {
       yield new VerificationError(
         "Constraint AASc-3a-007: For a concept description with " +
           "category QUALIFIER_TYPE using data specification IEC 61360, " +
@@ -6538,18 +6350,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
+    if (!(
       !(
-        !(
-          that.category !== null &&
-          that.category == "DOCUMENT" &&
-          that.embeddedDataSpecifications !== null
-        ) ||
-        dataSpecificationIec61360sForDocumentHaveAppropriateDataType(
-          that.embeddedDataSpecifications
-        )
+        that.category !== null &&
+        that.category == "DOCUMENT" &&
+        that.embeddedDataSpecifications !== null
+      ) ||
+      dataSpecificationIec61360sForDocumentHaveAppropriateDataType(
+        that.embeddedDataSpecifications
       )
-    ) {
+    )) {
       yield new VerificationError(
         "Constraint AASc-3a-006: For a concept description with " +
           "category DOCUMENT using data specification IEC 61360, " +
@@ -6558,18 +6368,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
+    if (!(
       !(
-        !(
-          that.category !== null &&
-          that.category == "REFERENCE" &&
-          that.embeddedDataSpecifications !== null
-        ) ||
-        dataSpecificationIec61360sForReferenceHaveAppropriateDataType(
-          that.embeddedDataSpecifications
-        )
+        that.category !== null &&
+        that.category == "REFERENCE" &&
+        that.embeddedDataSpecifications !== null
+      ) ||
+      dataSpecificationIec61360sForReferenceHaveAppropriateDataType(
+        that.embeddedDataSpecifications
       )
-    ) {
+    )) {
       yield new VerificationError(
         "Constraint AASc-3a-005: For a concept description with " +
           "category REFERENCE using data specification IEC 61360, " +
@@ -6578,18 +6386,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
+    if (!(
       !(
-        !(
-          that.category !== null &&
-          (that.category == "PROPERTY" || that.category == "VALUE") &&
-          that.embeddedDataSpecifications !== null
-        ) ||
-        dataSpecificationIec61360sForPropertyOrValueHaveAppropriateDataType(
-          that.embeddedDataSpecifications
-        )
+        that.category !== null &&
+        (that.category == "PROPERTY" || that.category == "VALUE") &&
+        that.embeddedDataSpecifications !== null
+      ) ||
+      dataSpecificationIec61360sForPropertyOrValueHaveAppropriateDataType(
+        that.embeddedDataSpecifications
       )
-    ) {
+    )) {
       yield new VerificationError(
         "Constraint AASc-3a-004: For a concept description with " +
           "category PROPERTY or VALUE using data specification IEC " +
@@ -6703,12 +6509,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       yield new VerificationError("Keys must contain at least one item.");
     }
 
-    if (
-      !(
-        !(that.keys.length >= 1) ||
-        AasConstants.GLOBALLY_IDENTIFIABLES.has(AasCommon.at(that.keys, 0).type)
-      )
-    ) {
+    if (!(
+      !(that.keys.length >= 1) ||
+      AasConstants.GLOBALLY_IDENTIFIABLES.has(AasCommon.at(that.keys, 0).type)
+    )) {
       yield new VerificationError(
         "Constraint AASd-121: For References the value of type of " +
           "the first key of keys shall be one of Globally " +
@@ -6716,15 +6520,12 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
+    if (!(
       !(
-        !(
-          that.type == AasTypes.ReferenceTypes.ExternalReference &&
-          that.keys.length >= 1
-        ) ||
-        AasConstants.GENERIC_GLOBALLY_IDENTIFIABLES.has(AasCommon.at(that.keys, 0).type)
-      )
-    ) {
+        that.type == AasTypes.ReferenceTypes.ExternalReference && that.keys.length >= 1
+      ) ||
+      AasConstants.GENERIC_GLOBALLY_IDENTIFIABLES.has(AasCommon.at(that.keys, 0).type)
+    )) {
       yield new VerificationError(
         "Constraint AASd-122: For external references the value of " +
           "type of the first key of keys shall be one of Generic " +
@@ -6732,31 +6533,25 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(
-          that.type == AasTypes.ReferenceTypes.ModelReference && that.keys.length >= 1
-        ) || AasConstants.AAS_IDENTIFIABLES.has(AasCommon.at(that.keys, 0).type)
-      )
-    ) {
+    if (!(
+      !(that.type == AasTypes.ReferenceTypes.ModelReference && that.keys.length >= 1) ||
+      AasConstants.AAS_IDENTIFIABLES.has(AasCommon.at(that.keys, 0).type)
+    )) {
       yield new VerificationError(
         "Constraint AASd-123: For model references the value of type " +
           "of the first key of keys shall be one of AAS identifiables."
       );
     }
 
-    if (
+    if (!(
       !(
-        !(
-          that.type == AasTypes.ReferenceTypes.ExternalReference &&
-          that.keys.length >= 1
-        ) ||
-        AasConstants.GENERIC_GLOBALLY_IDENTIFIABLES.has(
-          AasCommon.at(that.keys, -1).type
-        ) ||
-        AasConstants.GENERIC_FRAGMENT_KEYS.has(AasCommon.at(that.keys, -1).type)
-      )
-    ) {
+        that.type == AasTypes.ReferenceTypes.ExternalReference && that.keys.length >= 1
+      ) ||
+      AasConstants.GENERIC_GLOBALLY_IDENTIFIABLES.has(
+        AasCommon.at(that.keys, -1).type
+      ) ||
+      AasConstants.GENERIC_FRAGMENT_KEYS.has(AasCommon.at(that.keys, -1).type)
+    )) {
       yield new VerificationError(
         "Constraint AASd-124: For external references the last key " +
           "of keys shall be either one of Generic Globally " +
@@ -6764,18 +6559,14 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(
-          that.type == AasTypes.ReferenceTypes.ModelReference && that.keys.length > 1
-        ) ||
-        AasCommon.every(
-          AasCommon.map(AasCommon.range(1, that.keys.length), (i) =>
-            AasConstants.FRAGMENT_KEYS.has(AasCommon.at(that.keys, i).type)
-          )
+    if (!(
+      !(that.type == AasTypes.ReferenceTypes.ModelReference && that.keys.length > 1) ||
+      AasCommon.every(
+        AasCommon.map(AasCommon.range(1, that.keys.length), (i) =>
+          AasConstants.FRAGMENT_KEYS.has(AasCommon.at(that.keys, i).type)
         )
       )
-    ) {
+    )) {
       yield new VerificationError(
         "Constraint AASd-125: For model references with more than " +
           "one key in keys the value of type of each of the keys " +
@@ -6784,20 +6575,16 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(
-          that.type == AasTypes.ReferenceTypes.ModelReference && that.keys.length > 1
-        ) ||
-        AasCommon.every(
-          AasCommon.map(
-            AasCommon.range(0, that.keys.length - 1),
-            (i) =>
-              !AasConstants.GENERIC_FRAGMENT_KEYS.has(AasCommon.at(that.keys, i).type)
-          )
+    if (!(
+      !(that.type == AasTypes.ReferenceTypes.ModelReference && that.keys.length > 1) ||
+      AasCommon.every(
+        AasCommon.map(
+          AasCommon.range(0, that.keys.length - 1),
+          (i) =>
+            !AasConstants.GENERIC_FRAGMENT_KEYS.has(AasCommon.at(that.keys, i).type)
         )
       )
-    ) {
+    )) {
       yield new VerificationError(
         "Constraint AASd-126: For model references with more than " +
           "one key in keys the value of type of the last key in " +
@@ -6807,17 +6594,15 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
+    if (!(
       !(
-        !(
-          that.type == AasTypes.ReferenceTypes.ModelReference &&
-          that.keys.length > 1 &&
-          AasCommon.at(that.keys, -1).type == AasTypes.KeyTypes.FragmentReference
-        ) ||
-        AasCommon.at(that.keys, -2).type == AasTypes.KeyTypes.File ||
-        AasCommon.at(that.keys, -2).type == AasTypes.KeyTypes.Blob
-      )
-    ) {
+        that.type == AasTypes.ReferenceTypes.ModelReference &&
+        that.keys.length > 1 &&
+        AasCommon.at(that.keys, -1).type == AasTypes.KeyTypes.FragmentReference
+      ) ||
+      AasCommon.at(that.keys, -2).type == AasTypes.KeyTypes.File ||
+      AasCommon.at(that.keys, -2).type == AasTypes.KeyTypes.Blob
+    )) {
       yield new VerificationError(
         "Constraint AASd-127: For model references, with more than " +
           "one key in keys a key with type Fragment Reference shall be " +
@@ -6825,22 +6610,18 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(
-          that.type == AasTypes.ReferenceTypes.ModelReference && that.keys.length > 2
-        ) ||
-        AasCommon.every(
-          AasCommon.map(
-            AasCommon.range(0, that.keys.length - 1),
-            (i) =>
-              !(
-                AasCommon.at(that.keys, i).type == AasTypes.KeyTypes.SubmodelElementList
-              ) || matchesXsNonNegativeInteger(AasCommon.at(that.keys, i + 1).value)
-          )
+    if (!(
+      !(that.type == AasTypes.ReferenceTypes.ModelReference && that.keys.length > 2) ||
+      AasCommon.every(
+        AasCommon.map(
+          AasCommon.range(0, that.keys.length - 1),
+          (i) =>
+            !(
+              AasCommon.at(that.keys, i).type == AasTypes.KeyTypes.SubmodelElementList
+            ) || matchesXsNonNegativeInteger(AasCommon.at(that.keys, i + 1).value)
         )
       )
-    ) {
+    )) {
       yield new VerificationError(
         "Constraint AASd-128: For model references, the value of " +
           "a key preceded by a key with type Submodel element list is " +
@@ -6931,9 +6712,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
     that: AasTypes.Environment,
     context: boolean
   ): IterableIterator<VerificationError> {
-    if (
-      !(!(that.conceptDescriptions !== null) || that.conceptDescriptions.length >= 1)
-    ) {
+    if (!(
+      !(that.conceptDescriptions !== null) || that.conceptDescriptions.length >= 1
+    )) {
       yield new VerificationError(
         "Concept descriptions must be either not set or have at " + "least one item."
       );
@@ -6945,12 +6726,10 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(
-        !(that.assetAdministrationShells !== null) ||
-        that.assetAdministrationShells.length >= 1
-      )
-    ) {
+    if (!(
+      !(that.assetAdministrationShells !== null) ||
+      that.assetAdministrationShells.length >= 1
+    )) {
       yield new VerificationError(
         "Asset administration shells must be either not set or have " +
           "at least one item."
@@ -7153,16 +6932,14 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
+    if (!(
       !(
-        !(
-          that.dataType !== null &&
-          AasConstants.IEC_61360_DATA_TYPES_WITH_UNIT.has(that.dataType)
-        ) ||
-        that.unit !== null ||
-        that.unitId !== null
-      )
-    ) {
+        that.dataType !== null &&
+        AasConstants.IEC_61360_DATA_TYPES_WITH_UNIT.has(that.dataType)
+      ) ||
+      that.unit !== null ||
+      that.unitId !== null
+    )) {
       yield new VerificationError(
         "Constraint AASc-3a-009: If data type is a an integer, real " +
           "or rational with a measure or currency, unit or unit ID " +
@@ -7176,9 +6953,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(!(that.definition !== null) || langStringsHaveUniqueLanguages(that.definition))
-    ) {
+    if (!(
+      !(that.definition !== null) || langStringsHaveUniqueLanguages(that.definition)
+    )) {
       yield new VerificationError("Definition must specify unique languages.");
     }
 
@@ -7188,9 +6965,9 @@ class Verifier extends AasTypes.AbstractTransformerWithContext<
       );
     }
 
-    if (
-      !(!(that.shortName !== null) || langStringsHaveUniqueLanguages(that.shortName))
-    ) {
+    if (!(
+      !(that.shortName !== null) || langStringsHaveUniqueLanguages(that.shortName)
+    )) {
       yield new VerificationError("Short name must specify unique languages.");
     }
 
